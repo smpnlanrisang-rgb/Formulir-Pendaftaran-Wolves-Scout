@@ -1,1 +1,277 @@
-Hello World
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendaftaran Ekskul Pramuka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tanah:#4a2f1a; --khaki:#e9dcc0; --kertas:#fbf7ee; --merah:#c8102e; --hijau:#2f5d3a; --teks:#2a1d12; --garis:#d3c4a3;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito Sans',Arial,sans-serif;color:var(--teks);background:var(--kertas);line-height:1.6}
+h1,h2,h3{font-family:'Bitter',Georgia,serif;line-height:1.2;margin:0}
+.bendera{height:14px;background:linear-gradient(var(--merah) 50%, #fff 50%);border-bottom:1px solid var(--garis)}
+header{background:var(--tanah);color:var(--khaki);padding:48px 20px 40px}
+.wrap{max-width:860px;margin:0 auto}
+header h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;color:#fff}
+header p{max-width:52ch;margin:14px 0 0;font-size:1.05rem}
+.info{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-weight:600}
+main{padding:32px 20px 60px}
+section{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:28px;margin-bottom:28px}
+section h2{font-size:1.45rem;margin-bottom:6px}
+.sub{margin:0 0 20px;color:#6b5a48}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--garis);border-radius:6px;background:var(--kertas);color:var(--teks)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--hijau);outline-offset:1px}
+.err{color:var(--merah);font-size:.85rem;min-height:1.1em;margin-top:2px}
+.invalid{border-color:var(--merah)}
+.cek{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.cek input{width:auto;margin-top:6px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:6px;padding:12px 22px}
+.utama{background:var(--hijau);color:#fff}
+.utama:hover{background:#244a2e}
+.kedua{background:var(--khaki);color:var(--tanah)}
+.bahaya{background:transparent;color:var(--merah);padding:4px 8px}
+.sukses{display:none;background:#e5f1e6;border:1.5px solid var(--hijau);border-radius:8px;padding:16px;margin-top:18px}
+.sukses.tampil{display:block}
+.tabel{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--garis)}
+th{background:var(--khaki)}
+.aksi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.kosong{color:#6b5a48;padding:14px 0}
+footer{text-align:center;padding:20px;color:#6b5a48;font-size:.9rem}
+@media(max-width:620px){.grid{grid-template-columns:1fr}section{padding:20px}}
+</style>
+</head>
+<body>
+<div class="bendera" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <h1>Daftar Ekskul Pramuka</h1>
+    <p>Belajar mandiri, bekerja sama, dan mengenal alam bersama teman-teman satu gugus depan. Isi formulir di bawah untuk bergabung.</p>
+    <div class="info">
+      <span>Latihan: Jumat, 15.30–17.30</span>
+      <span>Tempat: Lapangan sekolah</span>
+      <span>Seragam: Pramuka lengkap</span>
+    </div>
+  </div>
+</header>
+ 
+<main class="wrap">
+  <section aria-labelledby="judul-form">
+    <h2 id="judul-form">Formulir pendaftaran</h2>
+    <p class="sub">Semua kolom bertanda * wajib diisi.</p>
+    <form id="form" novalidate>
+      <div class="grid">
+        <div class="full">
+          <label for="nama">Nama lengkap *</label>
+          <input id="nama" name="nama" autocomplete="name">
+          <div class="err" data-for="nama"></div>
+        </div>
+        <div>
+          <label for="nis">NIS *</label>
+          <input id="nis" name="nis" inputmode="numeric">
+          <div class="err" data-for="nis"></div>
+        </div>
+        <div>
+          <label for="kelas">Kelas *</label>
+          <select id="kelas" name="kelas">
+            <option value="">Pilih kelas</option>
+            <option>VII</option><option>VIII</option><option>IX</option>
+            <option>X</option><option>XI</option><option>XII</option>
+          </select>
+          <div class="err" data-for="kelas"></div>
+        </div>
+        <div>
+          <label for="gender">Jenis kelamin *</label>
+          <select id="gender" name="gender">
+            <option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option>
+          </select>
+          <div class="err" data-for="gender"></div>
+        </div>
+        <div>
+          <label for="lahir">Tanggal lahir *</label>
+          <input id="lahir" name="lahir" type="date">
+          <div class="err" data-for="lahir"></div>
+        </div>
+        <div>
+          <label for="hp">No. HP / WhatsApp *</label>
+          <input id="hp" name="hp" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel">
+          <div class="err" data-for="hp"></div>
+        </div>
+        <div>
+          <label for="ortu">Nama orang tua / wali *</label>
+          <input id="ortu" name="ortu">
+          <div class="err" data-for="ortu"></div>
+        </div>
+        <div class="full">
+          <label for="alamat">Alamat *</label>
+          <textarea id="alamat" name="alamat" rows="2"></textarea>
+          <div class="err" data-for="alamat"></div>
+        </div>
+        <div class="full">
+          <label for="alasan">Alasan ingin bergabung</label>
+          <textarea id="alasan" name="alasan" rows="3"></textarea>
+        </div>
+        <div class="full">
+          <label class="cek" for="setuju">
+            <input type="checkbox" id="setuju" name="setuju">
+            <span>Saya bersedia mengikuti latihan secara rutin dan mematuhi tata tertib Pramuka. Orang tua/wali telah mengetahui pendaftaran ini.</span>
+          </label>
+          <div class="err" data-for="setuju"></div>
+        </div>
+      </div>
+      <p style="margin:20px 0 0"><button type="submit" class="utama">Kirim pendaftaran</button></p>
+    </form>
+    <div id="sukses" class="sukses" role="status" tabindex="-1"></div>
+  </section>
+ 
+  <section aria-labelledby="judul-admin">
+    <h2 id="judul-admin">Daftar pendaftar</h2>
+    <p class="sub">Untuk pembina. Data tersimpan di browser ini saja.</p>
+    <div class="aksi">
+      <input id="cari" type="search" placeholder="Cari nama atau kelas" aria-label="Cari pendaftar" style="max-width:260px">
+      <button class="kedua" id="unduh" type="button">Unduh CSV</button>
+      <span id="jumlah"></span>
+    </div>
+    <div class="tabel">
+      <table>
+        <thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th>NIS</th><th>No. HP</th><th>Tgl daftar</th><th></th></tr></thead>
+        <tbody id="isi"></tbody>
+      </table>
+    </div>
+    <div id="kosong" class="kosong">Belum ada pendaftar.</div>
+  </section>
+</main>
+<footer>Ekstrakurikuler Pramuka &middot; Satyaku kudarmakan, darmaku kubaktikan</footer>
+ 
+<script>
+const KUNCI = 'pendaftar-pramuka';
+const form = document.getElementById('form');
+const aturan = {
+  nama:  v => v.trim().length >= 3 || 'Nama minimal 3 huruf.',
+  nis:   v => /^\d{4,12}$/.test(v.trim()) || 'NIS berupa angka, 4–12 digit.',
+  kelas: v => !!v || 'Pilih kelas.',
+  gender:v => !!v || 'Pilih jenis kelamin.',
+  lahir: v => !!v || 'Isi tanggal lahir.',
+  hp:    v => /^(\+62|62|0)8\d{8,11}$/.test(v.replace(/[\s-]/g,'')) || 'Nomor HP tidak valid. Contoh: 081234567890.',
+  ortu:  v => v.trim().length >= 3 || 'Isi nama orang tua atau wali.',
+  alamat:v => v.trim().length >= 5 || 'Isi alamat lengkap.',
+  setuju:v => v === true || 'Centang pernyataan untuk melanjutkan.'
+};
+ 
+function muat(){
+  try { return JSON.parse(localStorage.getItem(KUNCI)) || []; } catch(e){ return []; }
+}
+function simpan(data){
+  try { localStorage.setItem(KUNCI, JSON.stringify(data)); return true; } catch(e){ return false; }
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function tampilError(nama, pesan){
+  const el = form.elements[nama];
+  el.classList.toggle('invalid', !!pesan);
+  form.querySelector('[data-for="'+nama+'"]').textContent = pesan || '';
+}
+function nilai(nama){
+  const el = form.elements[nama];
+  return el.type === 'checkbox' ? el.checked : el.value;
+}
+ 
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let pertama = null;
+  for (const nama in aturan){
+    const hasil = aturan[nama](nilai(nama));
+    tampilError(nama, hasil === true ? '' : hasil);
+    if (hasil !== true && !pertama) pertama = nama;
+  }
+  if (pertama){ form.elements[pertama].focus(); return; }
+ 
+  const data = muat();
+  const nis = form.elements.nis.value.trim();
+  if (data.some(d => d.nis === nis)){
+    tampilError('nis', 'NIS ini sudah terdaftar.');
+    form.elements.nis.focus();
+    return;
+  }
+  const baru = {
+    id: Date.now(),
+    nama: form.elements.nama.value.trim(), nis,
+    kelas: form.elements.kelas.value, gender: form.elements.gender.value,
+    lahir: form.elements.lahir.value, hp: form.elements.hp.value.trim(),
+    ortu: form.elements.ortu.value.trim(), alamat: form.elements.alamat.value.trim(),
+    alasan: form.elements.alasan.value.trim(),
+    tanggal: new Date().toLocaleDateString('id-ID')
+  };
+  data.push(baru);
+  if (!simpan(data)){ alert('Data tidak dapat disimpan di browser ini.'); return; }
+ 
+  const box = document.getElementById('sukses');
+  box.innerHTML = '<strong>Pendaftaran berhasil.</strong> Terima kasih, ' + esc(baru.nama) + '. Pembina akan menghubungi lewat nomor ' + esc(baru.hp) + '.';
+  box.classList.add('tampil');
+  box.focus();
+  form.reset();
+  render();
+});
+ 
+form.addEventListener('input', e => {
+  const n = e.target.name;
+  if (aturan[n] && e.target.classList.contains('invalid')){
+    const h = aturan[n](nilai(n));
+    tampilError(n, h === true ? '' : h);
+  }
+});
+ 
+function render(){
+  const q = document.getElementById('cari').value.toLowerCase();
+  const semua = muat();
+  const data = semua.filter(d => (d.nama + ' ' + d.kelas).toLowerCase().includes(q));
+  document.getElementById('isi').innerHTML = data.map((d, i) =>
+    '<tr><td>' + (i+1) + '</td><td>' + esc(d.nama) + '</td><td>' + esc(d.kelas) + '</td><td>' + esc(d.nis) +
+    '</td><td>' + esc(d.hp) + '</td><td>' + esc(d.tanggal) +
+    '</td><td><button class="bahaya" data-id="' + d.id + '" aria-label="Hapus ' + esc(d.nama) + '">Hapus</button></td></tr>'
+  ).join('');
+  document.getElementById('kosong').style.display = data.length ? 'none' : 'block';
+  document.getElementById('jumlah').textContent = semua.length + ' pendaftar';
+}
+ 
+let hapusId = null;
+document.getElementById('isi').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  if (hapusId === b.dataset.id){
+    simpan(muat().filter(d => String(d.id) !== b.dataset.id));
+    hapusId = null; render();
+  } else {
+    hapusId = b.dataset.id; b.textContent = 'Yakin?';
+    setTimeout(() => { if (hapusId === b.dataset.id){ hapusId = null; b.textContent = 'Hapus'; } }, 3000);
+  }
+});
+document.getElementById('cari').addEventListener('input', render);
+ 
+document.getElementById('unduh').addEventListener('click', () => {
+  const data = muat();
+  if (!data.length){ return; }
+  const kolom = ['nama','nis','kelas','gender','lahir','hp','ortu','alamat','alasan','tanggal'];
+  const baris = [kolom.join(',')].concat(data.map(d =>
+    kolom.map(k => '"' + String(d[k] || '').replace(/"/g,'""') + '"').join(',')));
+  const blob = new Blob(['\ufeff' + baris.join('\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pendaftar-pramuka.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+ 
+render();
+</script>
+</body>
+</html>
